@@ -1,0 +1,119 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Fresh Market</title>
+
+    <link rel="stylesheet" href="{% static 'inventory/style.css' %}">
+</head>
+<header>
+    <h1>Fresh Market</h1>
+    <p>Your neighborhood grocery store</p>
+
+</header>
+
+<div class="container">
+
+    <div class="filter-container">
+        <h2>Search and Filter Products</h2>
+
+        <form method="GET" class="filter-form">
+
+            <div class="form-group">
+                <label>Product Description:</label>
+                <input
+                    type="text"
+                    name="description"
+                    placeholder="Search product description.."
+                    value="{{ search_description}}"
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Category:</label>
+                <select name="category">
+                    <option value="">All Categories</option>
+
+                    {% for category in categories %}
+                        <option value="{{ category.id }}"
+                            {% if selected_category == category.id|stringformat:"s" %}
+                                selected
+                            {% endif %}>
+                            {{ category.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Tags:</label>
+                <select name="tags" multiple>
+                    {% for tag in tags %}
+                        <option value="{{ tag.id }}"
+                            {% if tag.id|stringformat:"s" in selected_tag_ids %}
+                                selected
+                            {% endif %}>
+                            {{ tag.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="button-group">
+                <button type="submit">Apply Filters</button>
+                <a href="{% url 'product_list' %}" class="clear-button">
+                    Clear Filters
+                </a>
+            </div>
+
+        </form>
+    </div>
+
+    <!-- Product listing -->
+    <h2>Our Products</h2>
+
+    <div class="product-grid">
+
+        {% for product in products %}
+
+            <div class="product-card">
+
+                <h3>{{ product.name }}</h3>
+
+                <p class="category">
+                    {{ product.category.name }}
+                </p>
+
+                <p class="product-description">
+                    {{ product.description }}
+                </p>
+
+                <div class="tag-list">
+                    {% for tag in product.tags.all %}
+                        <span class="tag">
+                            {{ tag.name }}
+                        </span>
+                    {% empty %}
+                        <span>No tags</span>
+                    {% endfor %}
+                </div>
+
+            </div>
+
+        {% empty %}
+
+            <div class="empty-message">
+                <h3>No products found</h3>
+                <p>Try changing your search or filters.</p>
+            </div>
+
+        {% endfor %}
+
+    </div>
+</div>
+</body>
+</html>
+
+</div>
