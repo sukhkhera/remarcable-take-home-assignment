@@ -22,7 +22,7 @@ Ensure you have the following installed before starting:
 1. **Clone the repository:**
    ```bash
    git clone https://github.com/sukhkhera/remarcable-take-home-assignment.git
-   cd remarcable-take-home-assignment.git
+   cd remarcable-take-home-assignment
    ```
 
 2. **Install dependencies:**
@@ -37,19 +37,17 @@ Ensure you have the following installed before starting:
      pip install -r requirements.txt
    ```
 
-### Configuration
-
-1. **Apply Migrations**
-   ```bash
-   # Generate local database schema
-     python manage.py migrate
-   ```
-
 ### Running the Application
 
 1. Start the local development server:
   ```bash
+    cd myproject
     python manage.py runserver
   ```
 The app should now be running at `http://localhost:8000`.
 
+## AI Usage
+- In accordance with the AI policy listed on https://you.ashbyhq.com/remarcable-inc/assignment/fbc766f9-a4f5-4aaf-af3d-1fa639e902c4, I have listed below the scenarios in which AI was used to help complete the project:
+
+   1. Used to generate the sample data with a prompt on ChatGPT. `Create sample data for a django project with 5 categories, 10 tags and 20 products for a grocery store that have relationships`
+   2. Used for styling the application to make it look nicer as the requirement within the assignment listed it as not important. 
