@@ -1,0 +1,2 @@
+# Core framework
+django>= 6.1.3
